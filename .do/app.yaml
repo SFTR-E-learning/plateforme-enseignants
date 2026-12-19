@@ -1,0 +1,30 @@
+name: plateforme-enseignants
+region: fra
+
+services:
+  - name: web
+    github:
+      repo: SFTR-E-learning/plateforme-enseignants
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: basic-xxs
+
+    envs:
+      # Demonstration: paiement simule et jeu de donnees de depart.
+      # Pour une mise en production, retirer ces deux variables et definir
+      # CHARGILY_SECRET_KEY, CHARGILY_BASE_URL et PUBLIC_URL.
+      - key: SIMULATE_PAYMENTS
+        scope: RUN_TIME
+        value: "true"
+      - key: SEED_DEMO
+        scope: RUN_TIME
+        value: "true"
+
+      # La base JSON, les televersements et le secret JWT vivent dans ce dossier.
+      # Sans volume attache, il est vide a chaque nouveau deploiement.
+      - key: DATA_DIR
+        scope: RUN_TIME
+        value: /app/data
