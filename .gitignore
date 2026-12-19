@@ -1,0 +1,17 @@
+# dependances et artefacts de build
+node_modules/
+web/dist/
+bin/
+
+# donnees locales: base JSON, televersements, secret JWT, verrou
+data/
+db.json
+*.tmp
+
+# journaux, archives, secrets locaux
+run.log
+*.log
+*.zip
+.env
+.env.*
+!.env.example
